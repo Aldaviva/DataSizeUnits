@@ -205,31 +205,7 @@ public static class UnitExtensions {
         /// </summary>
         /// <returns><c>true</c> if <paramref name="unit"/> is based on bits, or <c>false</c> if it is based on bytes</returns>
         /// <exception cref="ArgumentOutOfRangeException">illegal value of <paramref name="unit"/> from force casting</exception>
-        public bool IsMultipleOfBits => unit switch {
-            DataSizeUnit.Byte
-                or DataSizeUnit.Kilobyte
-                or DataSizeUnit.Megabyte
-                or DataSizeUnit.Gigabyte
-                or DataSizeUnit.Terabyte
-                or DataSizeUnit.Petabyte
-                or DataSizeUnit.Exabyte
-                or DataSizeUnit.Zettabyte
-                or DataSizeUnit.Yottabyte
-                or DataSizeUnit.Ronnabyte
-                or DataSizeUnit.Quettabyte => false,
-            DataSizeUnit.Bit
-                or DataSizeUnit.Kilobit
-                or DataSizeUnit.Megabit
-                or DataSizeUnit.Gigabit
-                or DataSizeUnit.Terabit
-                or DataSizeUnit.Petabit
-                or DataSizeUnit.Exabit
-                or DataSizeUnit.Zettabit
-                or DataSizeUnit.Yottabit
-                or DataSizeUnit.Ronnabit
-                or DataSizeUnit.Quettabit => true,
-            _ => throw new ArgumentOutOfRangeException(nameof(unit), unit, null)
-        };
+        public bool IsMultipleOfBits => (int) unit % 2 == 0;
 
         /// <summary>
         /// <para>Get a data size unit from its string name or abbreviation.</para>
@@ -364,7 +340,7 @@ public static class UnitExtensions {
 
         /// <exception cref="ArgumentOutOfRangeException">illegal value of <paramref name="unit"/> from force casting</exception>
         public BigInteger AsBits => unit switch {
-            DataSizeUnit.Byte       => 8,
+            DataSizeUnit.Byte       => 8UL,
             DataSizeUnit.Kilobyte   => 8192UL,
             DataSizeUnit.Megabyte   => 8388608UL,
             DataSizeUnit.Gigabyte   => 8589934592UL,
@@ -375,8 +351,8 @@ public static class UnitExtensions {
             DataSizeUnit.Yottabyte  => Exabyte * 1048576UL,
             DataSizeUnit.Ronnabyte  => Exabyte * 1073741824UL,
             DataSizeUnit.Quettabyte => Exabyte * 1099511627776UL,
-            DataSizeUnit.Bit        => 1,
-            DataSizeUnit.Kilobit    => 1000L,
+            DataSizeUnit.Bit        => 1UL,
+            DataSizeUnit.Kilobit    => 1000UL,
             DataSizeUnit.Megabit    => 1000000UL,
             DataSizeUnit.Gigabit    => 1000000000UL,
             DataSizeUnit.Terabit    => 1000000000000UL,

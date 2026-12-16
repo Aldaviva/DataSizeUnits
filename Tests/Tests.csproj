@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net462;net10.0</TargetFrameworks>
+        <TargetFrameworks>net462;net11.0</TargetFrameworks>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -15,15 +15,15 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
         <PackageReference Include="xunit" Version="[2.9.2]" />
         <PackageReference Include="xunit.runner.visualstudio" Version="[2.8.2,3)">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="System.Text.Json" Version="10.0.5" />
+        <PackageReference Include="System.Text.Json" Version="11.0.1" />
     </ItemGroup>
-
+    
     <ItemGroup>
         <ProjectReference Include="..\DataSizeUnits\DataSizeUnits.csproj" />
     </ItemGroup>

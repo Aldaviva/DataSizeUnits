@@ -98,11 +98,11 @@ dotnet package add DataSizeUnits
         ```
 
 - **Serialize and deserialize** to and from bits
-    - JSON ([System.Text.Json](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview) or [Newtonsoft.Json](https://www.newtonsoft.com/json/help))
+    - JSON ([System.Text.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview) or [Newtonsoft.Json](https://www.newtonsoft.com/json/help))
         ```json
         { "filename": "example.txt", "size": 8192 }
         ```
-    - XML ([XmlSerializer](https://learn.microsoft.com/en-us/dotnet/standard/serialization/xml-and-soap-serialization))
+    - XML ([XmlSerializer](https://learn.microsoft.com/dotnet/standard/serialization/xml-and-soap-serialization))
         ```xml
         <?xml version="1.0" encoding="utf-8"?>
         <MyFile>

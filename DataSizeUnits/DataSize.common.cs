@@ -40,7 +40,7 @@ public readonly partial struct DataSize {
     /// <para><c>new DataSize(1536).ToString()</c> → <c>1.50 kB</c></para>
     /// </summary>
     /// <returns>String with the formatted data quantity and unit abbreviation, separated by a space.</returns>
-    public override string ToString() => ToString();
+    public override string ToString() => ToString(formatProvider: CultureInfo.InvariantCulture);
 
     /// <summary>
     /// <para>Format as a string. The quantity is normalized and formatted as a number. The auto-ranged unit's short abbreviation is appended after a space.</para>
@@ -692,9 +692,8 @@ public readonly partial struct DataSize {
     }
 
     /// <inheritdoc cref="TryParse(string?,System.IFormatProvider?,out DataSizeUnits.DataSize)" />
-    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? formatProvider, out DataSize result) {
-        return TryParse(s, NumberStyles.Integer, formatProvider, out result);
-    }
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? formatProvider, out DataSize result) =>
+        TryParse(s, NumberStyles.Integer, formatProvider, out result);
 
     /// <inheritdoc cref="Parse(string,IFormatProvider)" />
     /// <param name="style">Number style settings.</param>
@@ -708,8 +707,7 @@ public readonly partial struct DataSize {
 
     /// <inheritdoc cref="TryParse(string?,System.IFormatProvider?,out DataSizeUnits.DataSize)" />
     /// <param name="style">Number style settings.</param>
-    public static bool TryParse(
-        [NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? formatProvider, out DataSize result) {
+    public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? formatProvider, out DataSize result) {
         if (s is not null) {
             return TryParse(s.AsSpan(), style, formatProvider, out result);
         } else {

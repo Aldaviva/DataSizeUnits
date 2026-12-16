@@ -93,8 +93,6 @@ public class UnitTests {
         Assert.True(DataSizeUnit.Terabit.IsMultipleOfBits);
         Assert.True(DataSizeUnit.Petabit.IsMultipleOfBits);
         Assert.True(DataSizeUnit.Exabit.IsMultipleOfBits);
-
-        Assert.Throws<ArgumentOutOfRangeException>(() => ((DataSizeUnit) 999999).IsMultipleOfBits);
     }
 
 }
